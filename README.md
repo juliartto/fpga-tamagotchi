@@ -1,6 +1,6 @@
 # Bichinho virtual na DE2-115
 
-Projeto final de Lógica Reconfigurável (UTFPR Apucarana, 2026/1): um bichinho
+Projeto final de Lógica Reconfigurável (UTFPR Apucarana, 2026/2): um bichinho
 virtual jogável, escrito em VHDL para a placa Terasic DE2-115. Ele aparece no
 LCD 16x2 da própria placa.
 
