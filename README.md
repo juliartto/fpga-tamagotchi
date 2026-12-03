@@ -129,7 +129,8 @@ bichinho_top
 | [src/pet_lcd.vhd](src/pet_lcd.vhd) | Entidades `lcd_driver` e `pet_lcd` |
 | [src/bichinho_top.vhd](src/bichinho_top.vhd) | Entidades `debounce`, `seg7` e `bichinho_top` (portas da DE2-115) |
 | [sim/tb_pet_core.vhd](sim/tb_pet_core.vhd) | Testbench autoverificável de `pet_core` |
-| `bichinho_virtual.qpf`, `.qsf`, `.sdc` | Projeto Quartus, pinagem e restrições de tempo |
+| [quartus/](quartus/) | Projeto Quartus (`.qpf`), pinagem (`.qsf`) e restrições de tempo (`.sdc`) |
+| [docs/](docs/) | Relatório ([PDF](docs/relatorio-final.pdf) e LaTeX), figuras e o [guia dos arquivos](docs/ARQUIVOS.md) |
 
 Pontos de projeto:
 
@@ -148,9 +149,9 @@ Pontos de projeto:
 
 ## Compilar e gravar
 
-1. Abra `bichinho_virtual.qpf` (na raiz do repositório) no Quartus Prime.
+1. Abra `quartus/bichinho_virtual.qpf` no Quartus Prime.
 2. *Processing → Start Compilation*.
-3. *Tools → Programmer*, selecione `output_files/bichinho_virtual.sof` e grave
+3. *Tools → Programmer*, selecione `quartus/output_files/bichinho_virtual.sof` e grave
    (placa em modo `RUN`, cabo na porta USB-Blaster).
 4. O bichinho aparece no LCD da placa.
 

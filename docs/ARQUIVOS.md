@@ -2,7 +2,7 @@
 
 Explicação de cada arquivo do projeto do bichinho virtual: o que ele faz, o que
 tem dentro e como se liga aos outros. Para as regras do jogo e os controles,
-veja o [README.md](README.md).
+veja o [README.md](../README.md).
 
 ## Visão geral
 
@@ -16,11 +16,16 @@ fpga-tamagotchi/
 ├── sim/
 │   ├── tb_pet_core.vhd     testbench das regras do jogo
 │   └── run.do              script de simulação (ModelSim/Questa)
-├── bichinho_virtual.qpf    projeto Quartus
-├── bichinho_virtual.qsf    configurações e pinagem
-├── bichinho_virtual.sdc    restrições de tempo
-├── README.md               regras, controles e como compilar
-└── ARQUIVOS.md             este guia
+├── quartus/
+│   ├── bichinho_virtual.qpf    projeto Quartus (é este que se abre)
+│   ├── bichinho_virtual.qsf    configurações e pinagem
+│   └── bichinho_virtual.sdc    restrições de tempo
+├── docs/
+│   ├── relatorio.tex       relatório em LaTeX
+│   ├── relatorio-final.pdf relatório compilado
+│   ├── figuras/            imagens do relatório (pinagem, RTL, simulação, fotos)
+│   └── ARQUIVOS.md         este guia
+└── README.md               regras, controles e como compilar
 ```
 
 Como os módulos se ligam:
@@ -260,6 +265,8 @@ fim. Uso: dentro da pasta `sim`, executar `do run.do`.
 
 ## Arquivos do Quartus
 
+Ficam na pasta `quartus/`, separados do código.
+
 | Arquivo | Conteúdo |
 |---|---|
 | `bichinho_virtual.qpf` | O projeto em si. É o arquivo que se abre no Quartus. |
@@ -268,7 +275,7 @@ fim. Uso: dentro da pasta `sim`, executar `do run.do`.
 
 ## Pastas geradas (não vão para o git)
 
-O Quartus cria estas pastas ao compilar. Elas estão no `.gitignore` porque
+O Quartus cria estas pastas dentro de `quartus/` ao compilar. Elas estão no `.gitignore` porque
 podem ser geradas de novo a qualquer momento:
 
 | Pasta | Conteúdo |

@@ -16,3 +16,11 @@ sim/*.ghw
 *.cf
 # Relatorio de erro do Quartus
 serv_req_info.txt
+# LaTeX (se compilar localmente)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
