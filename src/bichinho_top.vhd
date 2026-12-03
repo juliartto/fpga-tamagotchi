@@ -1,8 +1,9 @@
 -------------------------------------------------------------------------------
 -- bichinho_top.vhd
--- Bichinho virtual na DE2-115. Este arquivo tem duas entidades:
+-- Bichinho virtual na DE2-115. Este arquivo tem tres entidades:
 --
 --   debounce      filtra um botao e gera um pulso por pressionamento
+--   seg7          decodificador de um display de 7 segmentos
 --   bichinho_top  top-level: liga os botoes, o jogo, o LCD, os displays de
 --                 7 segmentos e os LEDs
 --
@@ -76,6 +77,29 @@ begin
 end architecture rtl;
 
 -------------------------------------------------------------------------------
+-- seg7
+--
+-- Mostra um digito hexadecimal (0 a F) em um display de 7 segmentos, ou
+-- apaga o display com blank = '1'.
+-------------------------------------------------------------------------------
+library ieee;
+use ieee.std_logic_1164.all;
+use work.pet_pkg.all;
+
+entity seg7 is
+  port (
+    digit : in  natural range 0 to 15;
+    blank : in  std_logic;
+    seg   : out seg7_t
+  );
+end entity seg7;
+
+architecture rtl of seg7 is
+begin
+  seg <= SEG7_OFF when blank = '1' else to_seg7(digit);
+end architecture rtl;
+
+-------------------------------------------------------------------------------
 -- bichinho_top
 -------------------------------------------------------------------------------
 library ieee;
@@ -131,6 +155,13 @@ architecture rtl of bichinho_top is
   signal stage    : pet_stage_t;
   signal alert    : std_logic;
   signal tick_led : std_logic := '0';
+
+  -- displays de 7 segmentos: digito e segmentos de HEX0 a HEX7
+  type hex_digit_t is array (0 to 7) of natural range 0 to 15;
+  type hex_seg_t   is array (0 to 7) of seg7_t;
+  constant HEX_BLANK : std_logic_vector(0 to 7) := "00001100";  -- HEX5..4 apagados
+  signal hex_digit : hex_digit_t;
+  signal hex_seg   : hex_seg_t;
 begin
 
   clk <= CLOCK_50;
@@ -213,14 +244,32 @@ begin
   -----------------------------------------------------------------------------
   -- Displays de 7 segmentos
   -----------------------------------------------------------------------------
-  HEX7 <= to_seg7(age / 10);
-  HEX6 <= to_seg7(age mod 10);
-  HEX5 <= SEG7_OFF;
-  HEX4 <= SEG7_OFF;
-  HEX3 <= to_seg7(stats(IDX_FOOD));
-  HEX2 <= to_seg7(stats(IDX_HAPPY));
-  HEX1 <= to_seg7(stats(IDX_ENERGY));
-  HEX0 <= to_seg7(stats(IDX_HEALTH));
+  hex_digit <= (
+    0 => stats(IDX_HEALTH),
+    1 => stats(IDX_ENERGY),
+    2 => stats(IDX_HAPPY),
+    3 => stats(IDX_FOOD),
+    4 => 0,
+    5 => 0,
+    6 => age mod 10,
+    7 => age / 10);
+
+  gen_hex : for i in 0 to 7 generate
+    u_seg7 : entity work.seg7
+      port map (
+        digit => hex_digit(i),
+        blank => HEX_BLANK(i),
+        seg   => hex_seg(i));
+  end generate gen_hex;
+
+  HEX0 <= hex_seg(0);
+  HEX1 <= hex_seg(1);
+  HEX2 <= hex_seg(2);
+  HEX3 <= hex_seg(3);
+  HEX4 <= hex_seg(4);
+  HEX5 <= hex_seg(5);
+  HEX6 <= hex_seg(6);
+  HEX7 <= hex_seg(7);
 
   -----------------------------------------------------------------------------
   -- LEDs

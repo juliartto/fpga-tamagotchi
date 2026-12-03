@@ -196,7 +196,7 @@ Outros detalhes:
 
 ## `src/bichinho_top.vhd` — top-level
 
-Também tem duas entidades.
+Tem três entidades.
 
 ### `debounce` — filtro de botão
 
@@ -204,6 +204,13 @@ Botões mecânicos "tremem" ao serem apertados e geram vários pulsos falsos. Es
 módulo sincroniza o botão com o clock e só aceita a mudança depois de 10 ms
 estável. A saída `pressed` é um pulso de um único ciclo por toque, que é o que
 o `pet_core` espera.
+
+### `seg7` — display de 7 segmentos
+
+Recebe um dígito de 0 a 15 e acende os segmentos de um display usando a função
+`to_seg7` do pacote; com `blank = '1'` o display fica apagado. Ser uma entidade
+separada deixa o diagrama RTL do top-level legível: cada display aparece como
+uma caixa, em vez de uma pilha de multiplexadores.
 
 ### `bichinho_top` — ligação com a placa
 
@@ -214,7 +221,8 @@ Ela não tem lógica de jogo, só conecta as peças:
   `SW3` (tela do LCD);
 - cria quatro `debounce`, um por `KEY`, com um `generate`;
 - instancia o `pet_core` e o `pet_lcd`;
-- mostra a idade em `HEX7..6` e os atributos em `HEX3..0`;
+- cria oito `seg7`, um por display, com outro `generate`: idade em `HEX7..6`,
+  atributos em `HEX3..0` e `HEX5..4` apagados;
 - acende os LEDs: vermelhos piscando no alerta, verdes como barra de saúde e
   `LEDG8` invertendo a cada tick.
 

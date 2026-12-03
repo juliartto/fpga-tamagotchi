@@ -117,8 +117,9 @@ stateDiagram-v2
 bichinho_top
 ├── debounce (x4)   sincroniza e filtra cada KEY; gera um pulso por toque
 ├── pet_core        base de tempo, máquina de estados e atributos
-└── pet_lcd         monta o texto de cada tela
-    └── lcd_driver  inicializa o LCD (HD44780) e reescreve as linhas
+├── pet_lcd         monta o texto de cada tela
+│   └── lcd_driver  inicializa o LCD (HD44780) e reescreve as linhas
+└── seg7 (x8)       decodifica um dígito para um display de 7 segmentos
 ```
 
 | Arquivo | Conteúdo |
@@ -126,7 +127,7 @@ bichinho_top
 | [src/pet_pkg.vhd](src/pet_pkg.vhd) | Tipos, funções, ícones e os desenhos do bichinho |
 | [src/pet_core.vhd](src/pet_core.vhd) | Regras do jogo: ticks, máquina de estados, atributos e evolução |
 | [src/pet_lcd.vhd](src/pet_lcd.vhd) | Entidades `lcd_driver` e `pet_lcd` |
-| [src/bichinho_top.vhd](src/bichinho_top.vhd) | Entidades `debounce` e `bichinho_top` (portas da DE2-115) |
+| [src/bichinho_top.vhd](src/bichinho_top.vhd) | Entidades `debounce`, `seg7` e `bichinho_top` (portas da DE2-115) |
 | [sim/tb_pet_core.vhd](sim/tb_pet_core.vhd) | Testbench autoverificável de `pet_core` |
 | `bichinho_virtual.qpf`, `.qsf`, `.sdc` | Projeto Quartus, pinagem e restrições de tempo |
 
