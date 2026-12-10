@@ -518,30 +518,6 @@ sincroniza as chaves, cria quatro \code{debounce} e oito \code{seg7} com
 displays e nos LEDs.
 
 % ===========================================================================
-\section{Simulação}
-% ===========================================================================
-
-O \code{pet_core} foi verificado no Questa com um \emph{testbench}
-autoverificável (\texttt{sim/tb\_pet\_core.vhd}), com \code{CLK_HZ => 4} para
-que cada tick dure só 4 ciclos. Ele choca o ovo, alimenta, brinca, põe para
-dormir, deixa o bichinho sem cuidados até morrer e testa o reset. A simulação
-terminou sem nenhuma falha.
-
-\begin{figure}[H]
-  \centering
-  \figuraopcional{figuras/simulacao.png}{\textwidth}{4cm}{Inserir a captura
-  das formas de onda (\texttt{figuras/simulacao.png}).}
-  \caption{Simulação de \texttt{pet\_core}.}
-\end{figure}
-
-Nas formas de onda, o bichinho fica em \code{ST_OVO} até o primeiro botão;
-depois passa pelas ações (comendo, brincando, dormindo) e volta a
-\code{ST_NORMAL}. Sem cuidados, os atributos caem, o humor muda para
-\code{MOOD_TRISTE} e \code{alert} sobe; a idade avança a cada 60 ticks. No
-fim, com a saúde em zero, ele vai para \code{ST_MORTO}, e o botão e o reset o
-levam de volta ao ovo.
-
-% ===========================================================================
 \section{Diagrama RTL}
 % ===========================================================================
 
